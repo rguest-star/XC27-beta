@@ -1,0 +1,35 @@
+plugins { id "com.android.application" }
+
+// Kunci rilis tidak pernah disimpan di repositori. Tanpa kunci, APK ditandatangani dengan kunci debug sementara.
+def keyFile = System.getenv("XC27_KEYSTORE")
+
+android {
+    namespace "id.terjun.agent"
+    compileSdk 35
+    defaultConfig {
+        applicationId "id.terjun.agent"
+        minSdk 30
+        targetSdk 34
+        versionCode 69
+        versionName "0.69"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    signingConfigs {
+        release {
+            if (keyFile) {
+                storeFile file(keyFile)
+                storeType "PKCS12"
+                storePassword System.getenv("XC27_STORE_PASSWORD")
+                keyAlias System.getenv("XC27_KEY_ALIAS")
+                keyPassword System.getenv("XC27_STORE_PASSWORD")
+            }
+        }
+    }
+    buildTypes {
+        release { signingConfig keyFile ? signingConfigs.release : signingConfigs.debug }
+    }
+    lint { checkReleaseBuilds false }
+}

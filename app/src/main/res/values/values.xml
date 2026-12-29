@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ink">#101114</color>
+    <string name="service_desc">XC27 membaca isi layar, lalu mengetuk dan mengetik untuk menjalankan tugas yang kamu berikan. Isi layar dikirim ke penyedia model yang kamu pilih. Agen hanya bekerja setelah kamu menekan Jalankan.</string>
+    <style name="AppTheme" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:forceDarkAllowed">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

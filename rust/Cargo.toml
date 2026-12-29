@@ -1,0 +1,21 @@
+[package]
+name = "terjun"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+base64 = "0.22"
+jni = "0.21"
+ring = "0.17"
+serde_json = "1"
+url = "2"
+ureq = { version = "2.12", features = ["json"] }
+tungstenite = { version = "0.30.0", default-features = false, features = ["handshake", "rustls-tls-webpki-roots"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true
